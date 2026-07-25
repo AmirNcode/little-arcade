@@ -1,0 +1,26 @@
+{
+  "name": "NEON DRIFT",
+  "short_name": "Neon Drift",
+  "description": "A synthwave arcade dodger — hug the neon, graze for Overdrive, chase the high score.",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0a0420",
+  "theme_color": "#0a0420",
+  "start_url": "./",
+  "scope": "./",
+  "categories": ["games"],
+  "icons": [
+    {
+      "src": "./icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-maskable.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ]
+}

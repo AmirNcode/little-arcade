@@ -1,0 +1,125 @@
+<meta charset="utf-8" />
+<meta
+  name="viewport"
+  content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"
+/>
+<title>NEON DRIFT</title>
+<meta name="description" content="A synthwave graze-dodger — one-handed arcade for phone calls." />
+
+<!-- PWA / installable -->
+<link rel="manifest" href="manifest.webmanifest" />
+<meta name="theme-color" content="#0a0420" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="Neon Drift" />
+<link rel="apple-touch-icon" href="icons/icon.svg" />
+
+<link rel="stylesheet" href="styles.css" />
+
+<!-- ==================== STAGE ==================== -->
+<div id="stage">
+  <canvas id="bg"></canvas>
+  <canvas id="game"></canvas>
+  <canvas id="fx"></canvas>
+</div>
+
+<!-- input catcher (only live during play) -->
+<div id="surface"></div>
+
+<!-- CRT flavor -->
+<div id="crt"></div>
+<div id="vignette"></div>
+
+<!-- ==================== HUD ==================== -->
+<div id="hud">
+  <div class="hud-top">
+    <div class="stat score">
+      <span class="lbl">Score</span>
+      <span class="val" id="score">0</span>
+    </div>
+    <div class="stat best">
+      <span class="lbl">Best</span>
+      <span class="val" id="best">0</span>
+    </div>
+  </div>
+  <div class="hud-mult" id="mult">x1.0</div>
+
+  <div id="flowwrap">
+    <span class="flow-lbl">Flow</span>
+    <div class="flowbar"><div id="flowfill"></div></div>
+  </div>
+
+  <button id="pauseBtn" aria-label="Pause">❚❚</button>
+  <button id="odBtn">Overdrive</button>
+</div>
+
+<!-- soft pause (thumb lifted) -->
+<div id="softpause" class="overlay hidden">
+  <div class="sp-inner">
+    <div class="pico">❚❚</div>
+    <span>Hold to fly</span>
+    <span class="sp-sub">let go anytime — nothing moves while you're away</span>
+  </div>
+</div>
+
+<!-- ==================== MENU ==================== -->
+<div id="menu" class="overlay screen">
+  <div class="reveal" style="display:flex;flex-direction:column;align-items:center;gap:18px;">
+    <h1 class="logo"><span>Neon</span><span class="l2">Drift</span></h1>
+    <div class="tagline">Graze the neon <span class="pink">·</span> beat your best</div>
+    <div class="chip">Best <b id="menuBest">0</b></div>
+    <button class="btn btn--primary" id="startBtn">▶ Hold to Fly</button>
+    <p class="hint">
+      Hold &amp; drag to steer. <b>Let go to pause</b> — made for phone calls.
+      Skim walls to <b>graze</b> and charge Overdrive.
+    </p>
+    <div class="settings">
+      <button class="toggle" id="soundToggle"><span class="dot"></span><span>Sound</span></button>
+      <button class="toggle on" id="autoToggle"><span class="dot"></span><span>Auto-Overdrive</span></button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== GAME OVER ==================== -->
+<div id="over" class="overlay screen hidden">
+  <div style="display:flex;flex-direction:column;align-items:center;gap:16px;">
+    <div class="verdict" id="verdict">Signal Lost</div>
+    <div class="badge hidden" id="newBestBadge">★ New Best ★</div>
+    <div class="score-big" id="overScore">0</div>
+    <div class="score-sub">
+      Best <b id="overBest">0</b> &nbsp;·&nbsp; Grazes <b id="overGrazes">0</b>
+    </div>
+    <div class="row" style="margin-top:8px;">
+      <button class="btn btn--pink btn--primary" id="againBtn">▶ Again</button>
+      <button class="btn btn--ghost" id="overMenuBtn">Menu</button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== PAUSED (hard) ==================== -->
+<div id="paused" class="overlay screen hidden">
+  <div style="display:flex;flex-direction:column;align-items:center;gap:18px;">
+    <div class="verdict" style="color:var(--cyan);text-shadow:0 0 16px rgba(0,229,255,.7);">
+      Paused
+    </div>
+    <div class="row">
+      <button class="btn" id="resumeBtn">▶ Resume</button>
+      <button class="btn btn--ghost" id="pauseMenuBtn">Menu</button>
+    </div>
+    <div class="settings">
+      <button class="toggle" id="soundToggle2"><span class="dot"></span><span>Sound</span></button>
+      <button class="toggle on" id="autoToggle2"><span class="dot"></span><span>Auto-Overdrive</span></button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== SCRIPTS (load order matters) ==================== -->
+<script src="js/palette.js"></script>
+<script src="js/input.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/background.js"></script>
+<script src="js/entities.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/game.js"></script>
+<script src="js/main.js"></script>

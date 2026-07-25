@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" shape-rendering="crispEdges" role="img" aria-label="My Little Arcade">
+  <title>My Little Arcade</title>
+  <rect x="0" y="0" width="512" height="512" fill="#0d0b1a"/>
+  <!-- glow haze (flat, hard-edged) -->
+  <rect x="80" y="16" width="352" height="480" fill="#ff2e97" opacity=".10"/>
+  <rect x="112" y="112" width="288" height="208" fill="#00e5ff" opacity=".08"/>
+  <rect x="112" y="48" width="288" height="80" fill="#ffb302" opacity=".08"/>
+  <!-- cabinet -->
+  <rect x="96" y="32" width="320" height="448" fill="#ff2e97"/>
+  <rect x="112" y="48" width="288" height="416" fill="#241a45"/>
+  <rect x="112" y="48" width="16" height="416" fill="#1a1333"/>
+  <rect x="384" y="48" width="16" height="416" fill="#1a1333"/>
+  <!-- marquee -->
+  <rect x="128" y="64" width="256" height="48" fill="#ffb302"/>
+  <rect x="128" y="104" width="256" height="8" fill="#c47a00"/>
+  <rect x="144" y="80" width="16" height="16" fill="#0d0b1a"/>
+  <rect x="168" y="80" width="16" height="16" fill="#0d0b1a"/>
+  <rect x="192" y="80" width="32" height="16" fill="#0d0b1a"/>
+  <rect x="232" y="80" width="16" height="16" fill="#0d0b1a"/>
+  <rect x="256" y="80" width="32" height="16" fill="#0d0b1a"/>
+  <rect x="296" y="80" width="16" height="16" fill="#0d0b1a"/>
+  <rect x="320" y="80" width="16" height="16" fill="#0d0b1a"/>
+  <rect x="344" y="80" width="24" height="16" fill="#0d0b1a"/>
+  <!-- screen -->
+  <rect x="128" y="128" width="256" height="176" fill="#050410"/>
+  <rect x="136" y="136" width="240" height="160" fill="#00e5ff"/>
+  <rect x="144" y="144" width="224" height="144" fill="#06222e"/>
+  <rect x="200" y="152" width="16" height="16" fill="#39ff14"/>
+  <rect x="296" y="152" width="16" height="16" fill="#39ff14"/>
+  <rect x="216" y="168" width="16" height="16" fill="#39ff14"/>
+  <rect x="280" y="168" width="16" height="16" fill="#39ff14"/>
+  <rect x="200" y="184" width="112" height="16" fill="#39ff14"/>
+  <rect x="184" y="200" width="32" height="16" fill="#39ff14"/>
+  <rect x="232" y="200" width="48" height="16" fill="#39ff14"/>
+  <rect x="296" y="200" width="32" height="16" fill="#39ff14"/>
+  <rect x="168" y="216" width="176" height="16" fill="#39ff14"/>
+  <rect x="168" y="232" width="16" height="16" fill="#39ff14"/>
+  <rect x="200" y="232" width="112" height="16" fill="#39ff14"/>
+  <rect x="328" y="232" width="16" height="16" fill="#39ff14"/>
+  <rect x="168" y="248" width="16" height="16" fill="#39ff14"/>
+  <rect x="200" y="248" width="16" height="16" fill="#39ff14"/>
+  <rect x="296" y="248" width="16" height="16" fill="#39ff14"/>
+  <rect x="328" y="248" width="16" height="16" fill="#39ff14"/>
+  <rect x="216" y="264" width="32" height="16" fill="#39ff14"/>
+  <rect x="264" y="264" width="32" height="16" fill="#39ff14"/>
+  <!-- scanlines -->
+  <rect x="144" y="160" width="224" height="8" fill="#0d0b1a" opacity=".22"/>
+  <rect x="144" y="192" width="224" height="8" fill="#0d0b1a" opacity=".22"/>
+  <rect x="144" y="224" width="224" height="8" fill="#0d0b1a" opacity=".22"/>
+  <rect x="144" y="256" width="224" height="8" fill="#0d0b1a" opacity=".22"/>
+  <!-- control panel -->
+  <rect x="112" y="320" width="288" height="80" fill="#2e2158"/>
+  <rect x="112" y="320" width="288" height="8" fill="#4a3a7a"/>
+  <!-- joystick -->
+  <rect x="152" y="368" width="64" height="24" fill="#14102a"/>
+  <rect x="176" y="344" width="16" height="32" fill="#cfc9e4"/>
+  <rect x="172" y="304" width="24" height="12" fill="#00e5ff"/>
+  <rect x="160" y="316" width="48" height="24" fill="#00e5ff"/>
+  <rect x="172" y="340" width="24" height="12" fill="#00e5ff"/>
+  <!-- buttons -->
+  <rect x="248" y="328" width="64" height="64" fill="#14102a"/>
+  <rect x="320" y="328" width="64" height="64" fill="#14102a"/>
+  <rect x="268" y="336" width="24" height="12" fill="#ffb302"/>
+  <rect x="256" y="348" width="48" height="24" fill="#ffb302"/>
+  <rect x="268" y="372" width="24" height="12" fill="#ffb302"/>
+  <rect x="340" y="336" width="24" height="12" fill="#39ff14"/>
+  <rect x="328" y="348" width="48" height="24" fill="#39ff14"/>
+  <rect x="340" y="372" width="24" height="12" fill="#39ff14"/>
+  <!-- coin door -->
+  <rect x="208" y="416" width="96" height="32" fill="#14102a"/>
+  <rect x="240" y="424" width="32" height="8" fill="#ffb302"/>
+</svg>

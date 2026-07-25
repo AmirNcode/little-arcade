@@ -1,0 +1,77 @@
+<meta charset="utf-8" />
+<meta
+  name="viewport"
+  content="width=device-width, initial-scale=1, viewport-fit=cover"
+/>
+<title>My Little Arcade</title>
+<meta
+  name="description"
+  content="A little arcade of browser games — pick a cabinet and play."
+/>
+
+<link rel="manifest" href="manifest.webmanifest" />
+<meta name="theme-color" content="#0d0b1a" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="Arcade" />
+<link rel="apple-touch-icon" href="icons/icon.svg" />
+
+<link rel="stylesheet" href="font.css" />
+<link rel="stylesheet" href="arcade.css" />
+
+<div id="screen">
+  <!-- ============================ HOME ============================ -->
+  <main id="home">
+    <div class="marquee">
+      <h1 class="title">MY <span class="lil">LITTLE</span> ARCADE</h1>
+      <div class="rule" aria-hidden="true">
+        <i style="background:#ff2e97"></i><i style="background:#ff7b00"></i
+        ><i style="background:#ffb302"></i><i style="background:#39ff14"></i
+        ><i style="background:#00e5ff"></i><i style="background:#7a5cff"></i>
+      </div>
+      <p class="subtitle">
+        <span class="blink">&#9656;</span> INSERT COIN &mdash; SELECT A GAME
+        <span class="blink">&#9666;</span>
+      </p>
+    </div>
+
+    <div class="grid" id="grid"></div>
+
+    <footer class="footer">
+      <span>&copy; 2026 <span class="credit">MY LITTLE ARCADE</span></span>
+      <span>&#9670; ARROWS / CLICK TO SELECT &#9670; ENTER TO PLAY</span>
+      <button class="chip" id="muteChip">SOUND: ON</button>
+      <button class="chip" id="fsChip">FULLSCREEN</button>
+    </footer>
+  </main>
+
+  <!-- =========================== PLAYER =========================== -->
+  <section id="player" class="hidden">
+    <div class="topbar">
+      <button class="homebtn" id="homeBtn" title="Back to the arcade (Esc)">
+        &#9664;&#9664; ARCADE
+      </button>
+      <div class="nowplaying">NOW PLAYING: <b id="npTitle">&mdash;</b></div>
+      <button class="tbtn" id="reloadBtn" title="Restart this game">RESTART</button>
+      <button class="tbtn" id="fsBtn" title="Fullscreen">&#9974; FULL</button>
+    </div>
+    <div id="frameWrap">
+      <div id="loading">
+        <div>LOADING&hellip;</div>
+        <div class="loadbar"><i></i></div>
+      </div>
+      <iframe
+        id="frame"
+        title="Game"
+        allow="fullscreen; autoplay; pointer-lock; gamepad"
+        allowfullscreen
+      ></iframe>
+    </div>
+  </section>
+</div>
+
+<div id="glow"></div>
+<div id="crt"></div>
+
+<script src="arcade.js"></script>

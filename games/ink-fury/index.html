@@ -1,0 +1,107 @@
+<meta charset="utf-8" />
+<meta
+  name="viewport"
+  content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"
+/>
+<title>INK FURY</title>
+<meta name="theme-color" content="#efe6d2" />
+<link rel="stylesheet" href="../../font.css" />
+<link rel="stylesheet" href="styles.css" />
+
+<div id="stage">
+  <canvas id="view"></canvas>
+
+  <!-- ============================== HUD ============================== -->
+  <div id="hud" class="hidden">
+    <div class="bars">
+      <div class="side left">
+        <div class="nameRow">
+          <span class="pips" id="p1pips"></span>
+          <span class="name" id="p1name">SUMI</span>
+        </div>
+        <div class="hp"><i id="p1hp"></i><b id="p1hpChip"></b></div>
+        <div class="mt"><i id="p1mt"></i></div>
+      </div>
+
+      <div class="clock">
+        <div class="timer" id="timer">60</div>
+        <div class="roundLbl" id="roundLbl">ROUND 1</div>
+      </div>
+
+      <div class="side right">
+        <div class="nameRow">
+          <span class="name" id="p2name">ONI</span>
+          <span class="pips" id="p2pips"></span>
+        </div>
+        <div class="hp rtl"><i id="p2hp"></i><b id="p2hpChip"></b></div>
+        <div class="mt rtl"><i id="p2mt"></i></div>
+      </div>
+    </div>
+    <div class="banner" id="banner"></div>
+    <div class="cpuTag" id="cpuTag">CPU · CHALLENGING</div>
+  </div>
+
+  <!-- ============================= TITLE ============================= -->
+  <div id="title" class="screen">
+    <div class="seal">印</div>
+    <h1 class="logo">INK<span>FURY</span></h1>
+    <p class="sub">
+    <span class="cjk">墨</span> &nbsp;·&nbsp; A DUEL IN TWO ROUNDS &nbsp;·&nbsp;
+    <span class="cjk">墨</span>
+  </p>
+    <button class="btn big" id="startBtn">BEGIN</button>
+    <div class="keys">
+      <span><b>A D</b> MOVE</span><span><b>W</b> JUMP</span><span><b>S</b> CROUCH</span>
+      <span><b>P</b> PUNCH</span><span><b>K</b> KICK</span>
+      <span><b>O</b> FIREBALL</span><span><b>L</b> SPIN</span>
+      <span><b>P+K</b> THROW</span><span><b>O+L</b> SUPER</span>
+    </div>
+    <p class="note">HOLD BACK TO BLOCK &nbsp;·&nbsp; FIRST TO TWO ROUNDS WINS</p>
+  </div>
+
+  <!-- =========================== DIFFICULTY =========================== -->
+  <div id="diff" class="screen hidden">
+    <h2 class="head">CHOOSE YOUR TRIAL</h2>
+    <div class="cards" id="diffCards"></div>
+    <button class="btn ghost" id="diffBack">BACK</button>
+  </div>
+
+  <!-- =========================== CHARACTER =========================== -->
+  <div id="select" class="screen hidden">
+    <h2 class="head">CHOOSE YOUR FIGHTER</h2>
+    <div class="roster" id="roster"></div>
+    <div class="pickInfo"><b id="pickName">—</b><span id="pickBlurb"></span></div>
+    <button class="btn ghost" id="selBack">BACK</button>
+  </div>
+
+  <!-- ============================ MATCH OVER ============================ -->
+  <div id="over" class="screen hidden">
+    <h2 class="verdict" id="verdict">YOU WIN</h2>
+    <div class="scoreLine" id="scoreLine">2 — 0</div>
+    <div class="row">
+      <button class="btn" id="againBtn">REMATCH</button>
+      <button class="btn ghost" id="reselBtn">CHANGE FIGHTER</button>
+      <button class="btn ghost" id="quitBtn">ARCADE</button>
+    </div>
+    <div class="tally" id="tally"></div>
+  </div>
+
+  <!-- ============================== PAUSE ============================== -->
+  <div id="paused" class="screen hidden">
+    <h2 class="head">PAUSED</h2>
+    <div class="row">
+      <button class="btn" id="resumeBtn">RESUME</button>
+      <button class="btn ghost" id="quitBtn2">ARCADE</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/config.js"></script>
+<script src="js/art.js"></script>
+<script src="js/stage.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/fighter.js"></script>
+<script src="js/ai.js"></script>
+<script src="js/game.js"></script>
+<script src="js/hud.js"></script>
+<script src="js/main.js"></script>

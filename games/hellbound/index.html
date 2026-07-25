@@ -1,0 +1,109 @@
+<meta charset="utf-8" />
+<meta
+  name="viewport"
+  content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"
+/>
+<title>HELLBOUND</title>
+<meta name="theme-color" content="#0b0507" />
+<link rel="stylesheet" href="../../font.css" />
+<link rel="stylesheet" href="styles.css" />
+
+<div id="stage">
+  <canvas id="view"></canvas>
+
+  <!-- reticle -->
+  <div id="cross"><i></i><i></i></div>
+
+  <!-- wave / event banner -->
+  <div id="banner"></div>
+
+  <!-- ============================ STATUS BAR ============================ -->
+  <div id="status">
+    <div class="seg">
+      <span class="lbl">AMMO</span>
+      <span class="val" id="sAmmo">40</span>
+    </div>
+    <div class="seg wide">
+      <span class="lbl">HEALTH</span>
+      <span class="val" id="sHealth"><span id="sHealthNum">100</span><em>%</em></span>
+    </div>
+    <div class="seg face"><canvas id="sFace"></canvas></div>
+    <div class="seg wide">
+      <span class="lbl">WAVE</span>
+      <span class="val" id="sWave">1</span>
+    </div>
+    <div class="seg">
+      <span class="lbl">SCORE</span>
+      <span class="val" id="sScore">0</span>
+    </div>
+    <div class="seg">
+      <span class="lbl">LEFT</span>
+      <span class="val" id="sLeft">0</span>
+    </div>
+  </div>
+
+  <!-- ============================== MENU ============================== -->
+  <div id="menu" class="overlay">
+    <div class="panel">
+      <h1 class="logo">HELLBOUND</h1>
+      <p class="tag">THE ARENA WANTS YOU DEAD</p>
+      <div class="best">BEST <b id="menuBest">0</b></div>
+      <button class="btn" id="startBtn">▸ ENTER HELL ◂</button>
+      <div class="keys">
+        <span><b>WASD</b> MOVE</span><span><b>MOUSE</b> LOOK</span>
+        <span><b>CLICK</b> FIRE</span><span><b>SHIFT</b> RUN</span>
+        <span><b>ESC</b> PAUSE</span>
+      </div>
+      <p class="note">
+        SURVIVE THE WAVES &middot; SKIM NOTHING &middot; SHOTGUN EVERYTHING
+      </p>
+    </div>
+  </div>
+
+  <!-- ============================ GAME OVER ============================ -->
+  <div id="over" class="overlay hidden">
+    <div class="panel">
+      <h1 class="logo dead" id="overTitle">YOU DIED</h1>
+      <div class="badge hidden" id="overBadge">★ NEW BEST ★</div>
+      <div class="bigscore" id="overScore">0</div>
+      <div class="stats">
+        <span>WAVE <b id="overWave">0</b></span>
+        <span>KILLS <b id="overKills">0</b></span>
+        <span>BEST <b id="overBest">0</b></span>
+      </div>
+      <div class="row">
+        <button class="btn" id="againBtn">▸ AGAIN ◂</button>
+        <button class="btn ghost" id="quitBtn">ARCADE</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================== PAUSED ============================== -->
+  <div id="paused" class="overlay hidden">
+    <div class="panel">
+      <h1 class="logo cyan">PAUSED</h1>
+      <div class="row">
+        <button class="btn" id="resumeBtn">▸ RESUME ◂</button>
+        <button class="btn ghost" id="quitBtn2">ARCADE</button>
+      </div>
+      <p class="note">CLICK THE SCREEN TO RECAPTURE THE MOUSE</p>
+    </div>
+  </div>
+
+  <!-- touch controls (mobile fallback; hidden on desktop) -->
+  <div id="touch" class="hidden">
+    <div id="tStick"><i></i></div>
+    <button id="tFire">FIRE</button>
+  </div>
+</div>
+
+<script src="js/config.js"></script>
+<script src="js/art-tex.js"></script>
+<script src="js/art-sprites.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/level.js"></script>
+<script src="js/raycast.js"></script>
+<script src="js/entities.js"></script>
+<script src="js/hud.js"></script>
+<script src="js/game.js"></script>
+<script src="js/main.js"></script>

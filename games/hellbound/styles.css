@@ -1,0 +1,370 @@
+/* HELLBOUND — styles.css
+ * Grimy status-bar UI in the 1993 idiom: bevelled metal bar, pixel type,
+ * blood-red accents. The 3D view is a single upscaled canvas underneath.
+ */
+
+:root {
+  --bg: #0b0507;
+  --bar: #2a1a16;
+  --barTop: #4a3028;
+  --barBot: #150c0a;
+  --ink: #e8dcc8;
+  --blood: #c81e1e;
+  --ember: #ff9428;
+  --bone: #d6c8a8;
+  --green: #6ebe46;
+  --cyan: #4fd6ff;
+  --font: "Press Start 2P", ui-monospace, Menlo, monospace;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+  background: #000;
+  color: var(--ink);
+  font-family: var(--font);
+  -webkit-font-smoothing: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: none;
+  overscroll-behavior: none;
+}
+
+#stage {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  background: #000;
+}
+
+#view {
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  display: block;
+  background: #000;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  cursor: crosshair;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* ------------------------------------------------------------- crosshair */
+#cross {
+  position: absolute;
+  left: 50%;
+  top: calc(50% - 34px);
+  width: 18px;
+  height: 18px;
+  margin: -9px 0 0 -9px;
+  pointer-events: none;
+  opacity: 0.72;
+  z-index: 5;
+}
+#cross i {
+  position: absolute;
+  background: var(--bone);
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.8);
+}
+#cross i:nth-child(1) {
+  left: 8px;
+  top: 0;
+  width: 2px;
+  height: 18px;
+}
+#cross i:nth-child(2) {
+  top: 8px;
+  left: 0;
+  height: 2px;
+  width: 18px;
+}
+
+/* ---------------------------------------------------------------- banner */
+#banner {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 16%;
+  text-align: center;
+  font-size: clamp(13px, 3.4vw, 26px);
+  letter-spacing: 0.1em;
+  color: var(--blood);
+  text-shadow: 3px 3px 0 #000, 0 0 22px rgba(200, 30, 30, 0.6);
+  pointer-events: none;
+  z-index: 6;
+  opacity: 0;
+  transition: opacity 0.18s;
+}
+#banner.show {
+  opacity: 1;
+}
+
+/* ------------------------------------------------------------ status bar */
+#status {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: stretch;
+  gap: 2px;
+  height: 58px;
+  padding: 0 4px;
+  background: linear-gradient(180deg, var(--barTop) 0%, var(--bar) 26%, var(--barBot) 100%);
+  box-shadow: inset 0 3px 0 rgba(255, 200, 150, 0.14),
+    inset 0 -3px 0 rgba(0, 0, 0, 0.6);
+  z-index: 10;
+}
+.seg {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  background: rgba(0, 0, 0, 0.28);
+  box-shadow: inset 1px 1px 0 rgba(255, 190, 140, 0.1),
+    inset -1px -1px 0 rgba(0, 0, 0, 0.55);
+}
+.seg.wide {
+  flex: 1.35;
+}
+.seg .lbl {
+  font-size: 7px;
+  letter-spacing: 0.18em;
+  color: #9a7b62;
+}
+.seg .val {
+  font-size: clamp(12px, 2.4vw, 19px);
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  text-shadow: 2px 2px 0 #000;
+}
+.seg .val em {
+  font-style: normal;
+  font-size: 0.6em;
+  color: #9a7b62;
+}
+#sHealth.low {
+  color: var(--blood);
+  animation: pulse 0.55s steps(2, end) infinite;
+}
+#sAmmo.low {
+  color: var(--ember);
+}
+@keyframes pulse {
+  50% {
+    opacity: 0.45;
+  }
+}
+.seg.face {
+  flex: 0 0 62px;
+  background: rgba(0, 0, 0, 0.5);
+  padding: 3px;
+}
+#sFace {
+  width: 46px;
+  height: 46px;
+  image-rendering: pixelated;
+}
+
+/* --------------------------------------------------------------- overlays */
+.overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: radial-gradient(
+    120% 90% at 50% 40%,
+    rgba(30, 4, 4, 0.72),
+    rgba(6, 2, 3, 0.94)
+  );
+}
+.panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  text-align: center;
+  max-width: 620px;
+}
+.logo {
+  font-size: clamp(24px, 7vw, 54px);
+  letter-spacing: 0.06em;
+  color: var(--blood);
+  text-shadow: 4px 4px 0 #3a0000, 0 0 30px rgba(200, 30, 30, 0.55);
+  line-height: 1.3;
+}
+.logo.dead {
+  color: #8a1010;
+}
+.logo.cyan {
+  color: var(--cyan);
+  text-shadow: 4px 4px 0 #05303d, 0 0 26px rgba(79, 214, 255, 0.5);
+}
+.tag {
+  font-size: clamp(7px, 1.8vw, 10px);
+  letter-spacing: 0.3em;
+  color: #8c7460;
+  line-height: 2;
+}
+.best,
+.stats {
+  font-size: 9px;
+  letter-spacing: 0.16em;
+  color: #8c7460;
+}
+.best b,
+.stats b {
+  color: var(--ember);
+  font-weight: 400;
+}
+.stats {
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+  justify-content: center;
+  line-height: 2;
+}
+.bigscore {
+  font-size: clamp(38px, 12vw, 72px);
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  text-shadow: 4px 4px 0 #000;
+}
+.badge {
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  padding: 8px 16px;
+  color: #2a0000;
+  background: var(--ember);
+  box-shadow: 3px 3px 0 #000;
+}
+
+.btn {
+  font-family: var(--font);
+  font-size: clamp(11px, 2.4vw, 15px);
+  letter-spacing: 0.16em;
+  color: var(--ink);
+  background: #3a1410;
+  border: 0;
+  padding: 16px 26px;
+  cursor: pointer;
+  box-shadow: 0 0 0 3px #000, 0 0 0 6px #6e2018, 5px 5px 0 rgba(0, 0, 0, 0.6);
+  transition: transform 0.07s steps(1, end), background 0.15s;
+}
+.btn:hover {
+  background: #55201a;
+}
+.btn:active {
+  transform: translate(3px, 3px);
+}
+.btn.ghost {
+  background: #241c1a;
+  box-shadow: 0 0 0 3px #000, 0 0 0 6px #4a3a34, 5px 5px 0 rgba(0, 0, 0, 0.6);
+  color: #a3907e;
+}
+.row {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.keys {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  justify-content: center;
+  font-size: 7.5px;
+  letter-spacing: 0.14em;
+  color: #7d6552;
+  line-height: 2.2;
+}
+.keys b {
+  color: var(--bone);
+  font-weight: 400;
+}
+.note {
+  font-size: 7px;
+  letter-spacing: 0.2em;
+  color: #6d5847;
+  line-height: 2.2;
+}
+
+/* ---------------------------------------------------------------- touch */
+#touch {
+  position: absolute;
+  inset: 0;
+  z-index: 15;
+  pointer-events: none;
+}
+#tStick {
+  position: absolute;
+  left: 22px;
+  bottom: 90px;
+  width: 108px;
+  height: 108px;
+  border: 3px solid rgba(214, 200, 168, 0.28);
+  border-radius: 50%;
+  pointer-events: auto;
+}
+#tStick i {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 44px;
+  height: 44px;
+  margin: -22px 0 0 -22px;
+  background: rgba(214, 200, 168, 0.32);
+  border-radius: 50%;
+}
+#tFire {
+  position: absolute;
+  right: 22px;
+  bottom: 96px;
+  width: 92px;
+  height: 92px;
+  border: 3px solid rgba(200, 30, 30, 0.6);
+  border-radius: 50%;
+  background: rgba(120, 16, 16, 0.4);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  pointer-events: auto;
+}
+
+@media (max-width: 600px) {
+  #status {
+    height: 48px;
+  }
+  .seg .lbl {
+    font-size: 6px;
+  }
+  .seg.face {
+    flex: 0 0 46px;
+  }
+  #sFace {
+    width: 36px;
+    height: 36px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+  }
+}
