@@ -1,4 +1,4 @@
-/* INK FURY — game.js
+/* DRAGON FURY — game.js
  * The match: round flow, hit resolution, throws, projectiles, hitstop, camera
  * and the draw order. The sim runs at a fixed 60Hz in a logical 960x540 view
  * so spacing and frame data mean the same thing on every screen.
@@ -63,9 +63,20 @@
       d2 = INK.fighterById(p2Id);
     G.p1 = F.create(d1, 0, PH.stageW / 2 - 150);
     G.p2 = F.create(d2, 1, PH.stageW / 2 + 150);
+    /* A difficulty tier has to mean the same thing in every matchup. Picking
+       the heavyweight against a lightweight CPU otherwise wins on raw stats no
+       matter how well the CPU plays, so first equalise the two fighters' power
+       (health x damage), then apply the tier on top of that. Speed and reach
+       are left alone — those are the character's identity. */
+    var pPow = G.p1.maxHealth * d1.dmg;
+    var cPow = G.p2.maxHealth * d2.dmg;
+    var comp = INK.clamp(Math.sqrt(pPow / cPow), 0.7, 1.5);
+    G.p2.maxHealth = Math.round(G.p2.maxHealth * comp);
+    G.p2.health = G.p2.maxHealth;
+
     // dmgDealt / dmgTaken are written from the CPU's point of view:
     // how hard it hits us, and how much punishment it soaks.
-    G.p1.dmgScaleTaken = G.diff.dmgDealt;
+    G.p1.dmgScaleTaken = G.diff.dmgDealt * comp;
     G.p2.dmgScaleTaken = G.diff.dmgTaken;
     G.brain = INK.AI.create(G.diff);
     G.wins = [0, 0];
@@ -530,7 +541,7 @@
   /* Wins are the arcade tile's "high score" for this cabinet. */
   function saveRecord(playerWon) {
     try {
-      var k = "ink.wins";
+      var k = "dragon.wins";
       var n = parseInt(localStorage.getItem(k) || "0", 10) || 0;
       if (playerWon) {
         n++;
@@ -566,13 +577,7 @@
     }
     ctx.translate(sx, sy);
 
-    if (INK.Stage && INK.Stage.drawBack) INK.Stage.drawBack(ctx, G.camX, FLOOR_Y);
-    else {
-      ctx.fillStyle = pal.paper;
-      ctx.fillRect(-20, -20, VIEW_W + 40, VIEW_H + 40);
-      ctx.fillStyle = pal.inkWash;
-      ctx.fillRect(-20, FLOOR_Y, VIEW_W + 40, 6);
-    }
+    drawBackdrop(ctx);
 
     if (G.p1 && G.p2) {
       // shadows ground the fighters
@@ -615,7 +620,13 @@
       ctx.globalAlpha = 1;
     }
 
-    if (INK.Stage && INK.Stage.drawFore) INK.Stage.drawFore(ctx, G.camX, FLOOR_Y);
+    if (stageOK && INK.Stage && INK.Stage.drawFore) {
+      try {
+        INK.Stage.drawFore(ctx, G.camX, FLOOR_Y);
+      } catch (e) {
+        stageFailed(e);
+      }
+    }
 
     if (G.flash > 0) {
       ctx.globalAlpha = G.flash;
@@ -636,6 +647,40 @@
         banner: G.bannerT > 0 ? G.banner : "",
         round: G.round,
       });
+  }
+
+  /* The stage is an independent module and may be missing or broken; the match
+     must still be playable, so a failure downgrades to a built-in backdrop
+     instead of taking the whole frame down. */
+  var stageOK = true;
+  function stageFailed(e) {
+    if (stageOK) console.error("stage disabled:", e);
+    stageOK = false;
+  }
+
+  function drawBackdrop(ctx) {
+    if (stageOK && INK.Stage && INK.Stage.drawBack) {
+      try {
+        INK.Stage.drawBack(ctx, G.camX, FLOOR_Y);
+        return;
+      } catch (e) {
+        stageFailed(e);
+      }
+    }
+    // fallback: dusk sky over a plain terrace
+    var sky = ctx.createLinearGradient(0, -20, 0, FLOOR_Y);
+    sky.addColorStop(0, "#20204e");
+    sky.addColorStop(0.55, "#5b4a86");
+    sky.addColorStop(0.86, "#e08a4e");
+    sky.addColorStop(1, "#ffc93c");
+    ctx.fillStyle = sky;
+    ctx.fillRect(-40, -40, VIEW_W + 80, FLOOR_Y + 40);
+    ctx.fillStyle = "#3a2f5c";
+    ctx.fillRect(-40, FLOOR_Y - 34, VIEW_W + 80, 34);
+    ctx.fillStyle = "#6b5a8f";
+    ctx.fillRect(-40, FLOOR_Y, VIEW_W + 80, VIEW_H - FLOOR_Y + 40);
+    ctx.fillStyle = pal.line;
+    ctx.fillRect(-40, FLOOR_Y - 3, VIEW_W + 80, 5);
   }
 
   function drawShadow(ctx, f) {

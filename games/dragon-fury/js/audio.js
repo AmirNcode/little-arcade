@@ -1,4 +1,4 @@
-/* INK FURY — audio.js
+/* DRAGON FURY — audio.js
  * Self-contained WebAudio sound engine. 100% synth-generated: zero asset files,
  * zero network, no external libraries. Attaches to window.INK.Sound and depends
  * on nothing (not even config.js). Fails safe everywhere — if WebAudio is

@@ -12,7 +12,7 @@ No build step, no framework, no network. Plain HTML/CSS/JS that runs offline.
 | --- | --- | --- |
 | **NEON DRIFT** | Arcade | A synthwave graze-dodger. Hold to fly, let go to pause — built to play one-handed during phone calls. Skim walls to graze and charge Overdrive. |
 | **HELLBOUND** | FPS | A Doom-style raycaster. Hold an arena against escalating waves of demons with a pump shotgun. Desktop-first: WASD + mouse-look. |
-| **INK FURY** | Fighting | A sumi-e Street Fighter. Four brush-ink fighters, best of two rounds, 60 seconds each. Block, throw, and a super meter — against three tiers of CPU. |
+| **DRAGON FURY** | Fighting | A 16-bit Street Fighter tribute. Four cel-shaded fighters, best of two rounds, 60 seconds each. Block, throw, and a super meter — against three tiers of CPU. |
 | *Coming soon* | ??? | Empty cabinet, reserved for the next game. |
 
 Each game keeps its own record (shown on its tile) in `localStorage`.
@@ -20,7 +20,7 @@ Each game keeps its own record (shown on its tile) in `localStorage`.
 ## Play it
 
 **Quickest — one file:** open `my-little-arcade.standalone.html`. The entire
-arcade and both games are inlined into that single file; double-click it, or
+arcade and all three games are inlined into that single file; double-click it, or
 send it to another machine, and it just runs.
 
 **As a site:**
@@ -46,7 +46,7 @@ arrows/A-D, `Space` Overdrive, `P` pause, `Enter` start.
 pause. Click the view to capture the mouse. Arrow keys also turn, and there are
 on-screen touch controls on phones.
 
-**INK FURY** — `A`/`D` walk, `W` jump, `S` crouch, **hold away from your
+**DRAGON FURY** — `A`/`D` walk, `W` jump, `S` crouch, **hold away from your
 opponent to block**. `P` punch, `K` kick, `O` fireball, `L` spinning charge.
 `P+K` together throws (throws beat blocking), and `O+L` spends a full super
 meter. `Esc` pauses. Lows must be blocked crouching; jump-ins must be blocked
@@ -69,7 +69,7 @@ games/
   neon-drift/    palette · input · audio · background · entities · ui · game · main
   hellbound/     config · art-tex · art-sprites · audio · level · raycast ·
                  entities · hud · game · main
-  ink-fury/      config · art · stage · audio · fighter · ai · game · hud · main
+  dragon-fury/   config · art · stage · audio · fighter · ai · game · hud · main
 docs/superpowers/specs/               design docs
 ```
 
@@ -91,17 +91,21 @@ keep it offline-cacheable, and it appears on the home screen.
   buffer that's upscaled with nearest-neighbour — which is what gives the chunky
   1993 look and keeps it cheap. Every texture, demon, and the shotgun are
   generated procedurally at load from maths (no image files at all).
-- **INK FURY** — a real fighting-game core: frame data (startup / active /
+- **DRAGON FURY** — a real fighting-game core: frame data (startup / active /
   recovery per move), centre-anchored hit and hurt boxes, hitstop, combo damage
   scaling, cancels, and blocking that respects attack height. Fighters aren't
-  sprites — they're skeletons posed by angle data and inked with tapered brush
-  strokes, so four different bodies share one pose library. The CPU never reads
+  sprites — they're skeletons posed by angle data, drawn limb-by-limb as
+  outlined, three-tone cel-shaded capsules, so four different bodies share one
+  pose library and a restyle never touches the game logic. The CPU never reads
   your inputs; it watches a *delayed* snapshot of the world, and the size of
-  that delay is most of what a difficulty tier is.
+  that delay is most of what a difficulty tier is. A difficulty tier also means
+  the same thing in every matchup: the two fighters' raw power is equalised
+  before the tier multipliers are applied, so picking the heavyweight can't
+  win on stats alone.
 - **Audio** — all three games synthesize every sound with WebAudio. No audio files.
 - **Tuning** — gameplay constants live in one place per game
-  (`games/neon-drift/js/palette.js`, `games/hellbound/js/config.js`). Change a
-  number, reload.
+  (`games/neon-drift/js/palette.js`, `games/hellbound/js/config.js`,
+  `games/dragon-fury/js/config.js`). Change a number, reload.
 - Sound is muted by default in NEON DRIFT (it's meant for phone calls) and on by
-  default in HELLBOUND. The arcade's `SOUND` toggle drives both via the shared
-  `arcade.muted` key.
+  default in the other two. The arcade's `SOUND` toggle drives all of them via
+  the shared `arcade.muted` key.

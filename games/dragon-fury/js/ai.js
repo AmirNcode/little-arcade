@@ -1,4 +1,4 @@
-/* INK FURY — ai.js
+/* DRAGON FURY — ai.js
  * The opponent's brain. It never reads the player's inputs — it watches a
  * DELAYED snapshot of the world (that delay is what a difficulty tier really
  * is) and decides from distance, threat and opportunity.

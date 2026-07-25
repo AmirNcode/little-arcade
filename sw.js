@@ -40,18 +40,18 @@ var SHELL = [
   "./games/hellbound/js/hud.js",
   "./games/hellbound/js/game.js",
   "./games/hellbound/js/main.js",
-  // --- INK FURY
-  "./games/ink-fury/index.html",
-  "./games/ink-fury/styles.css",
-  "./games/ink-fury/js/config.js",
-  "./games/ink-fury/js/art.js",
-  "./games/ink-fury/js/stage.js",
-  "./games/ink-fury/js/audio.js",
-  "./games/ink-fury/js/fighter.js",
-  "./games/ink-fury/js/ai.js",
-  "./games/ink-fury/js/game.js",
-  "./games/ink-fury/js/hud.js",
-  "./games/ink-fury/js/main.js",
+  // --- DRAGON FURY
+  "./games/dragon-fury/index.html",
+  "./games/dragon-fury/styles.css",
+  "./games/dragon-fury/js/config.js",
+  "./games/dragon-fury/js/art.js",
+  "./games/dragon-fury/js/stage.js",
+  "./games/dragon-fury/js/audio.js",
+  "./games/dragon-fury/js/fighter.js",
+  "./games/dragon-fury/js/ai.js",
+  "./games/dragon-fury/js/game.js",
+  "./games/dragon-fury/js/hud.js",
+  "./games/dragon-fury/js/main.js",
 ];
 
 self.addEventListener("install", function (e) {

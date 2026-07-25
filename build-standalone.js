@@ -71,6 +71,13 @@ const hell = buildGame(
   { title: "HELLBOUND" }
 );
 
+// ---- DRAGON FURY
+const dragon = buildGame(
+  "games/dragon-fury",
+  ["config.js", "art.js", "stage.js", "audio.js", "fighter.js", "ai.js", "game.js", "hud.js", "main.js"],
+  { title: "DRAGON FURY" }
+);
+
 // ---- the shell
 const shellHtml = read("index.html");
 const shellCss = read("arcade.css");
@@ -85,16 +92,9 @@ const shellBody = shellHtml.slice(bodyStart, bodyEnd).trim();
 
 // The inlined pages contain their own </script> tags; left raw they would
 // close the wrapper script early, so neutralise every "</" in the JSON.
-// ---- INK FURY
-const ink = buildGame(
-  "games/ink-fury",
-  ["config.js", "art.js", "stage.js", "audio.js", "fighter.js", "ai.js", "game.js", "hud.js", "main.js"],
-  { title: "INK FURY" }
-);
-
 const inlineMap =
   "<script>window.__ARCADE_INLINE=" +
-  JSON.stringify({ "neon-drift": neon, hellbound: hell, "ink-fury": ink })
+  JSON.stringify({ "neon-drift": neon, hellbound: hell, "dragon-fury": dragon })
     .replace(/<\//g, "<\\/")
     .replace(/<!--/g, "<\\!--") +
   ";</script>";
@@ -124,5 +124,5 @@ try {
 
 console.log("neon-drift inlined :", neon.length.toLocaleString(), "bytes");
 console.log("hellbound  inlined :", hell.length.toLocaleString(), "bytes");
-console.log("ink-fury   inlined :", ink.length.toLocaleString(), "bytes");
+console.log("dragon-fury inlined:", dragon.length.toLocaleString(), "bytes");
 console.log("standalone total   :", full.length.toLocaleString(), "bytes");

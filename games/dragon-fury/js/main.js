@@ -1,4 +1,4 @@
-/* INK FURY — main.js
+/* DRAGON FURY — main.js
  * Bootstrap, input and the fixed 60Hz loop.
  *
  * A D  walk        W jump        S crouch      (hold away to block)

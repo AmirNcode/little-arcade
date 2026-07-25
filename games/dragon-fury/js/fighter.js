@@ -1,4 +1,4 @@
-/* INK FURY — fighter.js
+/* DRAGON FURY — fighter.js
  * One fighter: physics, the state machine, frame-data driven attacks, and the
  * pose it should be drawn in. Deliberately knows nothing about the opponent
  * beyond a facing target — collisions and damage are resolved in game.js.

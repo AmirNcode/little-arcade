@@ -1,4 +1,4 @@
-/* INK FURY — hud.js
+/* DRAGON FURY — hud.js
  * Screens and the in-match readouts. Builds the difficulty cards and the
  * roster (each fighter previewed with the same brush renderer used in the
  * match, so what you pick is what you get).
@@ -48,7 +48,8 @@
     var ctx = cv.getContext("2d");
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, w, h);
-    var s = 0.6;
+    // scale to the fighter's own size so the big bodies aren't cropped
+    var s = 0.6 / Math.max(1, def.size);
     ctx.save();
     ctx.scale(s, s);
     var fake = {
@@ -154,11 +155,7 @@
   function confirmFighter() {
     var def = INK.fighters[selIdx];
     pick.fighter = def.id;
-    // CPU takes someone else — prefer a contrasting body type
-    var others = INK.fighters.filter(function (f) {
-      return f.id !== def.id;
-    });
-    pick.cpu = others[(Math.random() * others.length) | 0].id;
+    pick.cpu = pickCpu(def, pick.diff);
     snd("confirm");
     hideOverlays();
     show(el.hud);
@@ -166,6 +163,24 @@
       el.cpuTag.textContent =
         "CPU · " + INK.difficulties[pick.diff].name + " · " + INK.fighterById(pick.cpu).name;
     INK.Game.startMatch(pick.fighter, pick.cpu, pick.diff);
+  }
+
+  /* Raw power is equalised in game.js, but reach isn't — so a long-limbed
+     pick would still coast against a short one. On the harder tiers the CPU
+     answers with someone who isn't out-ranged; on SUPER EASY it just takes
+     whoever, because being out-ranged is part of the point there. */
+  function pickCpu(playerDef, diffKey) {
+    var others = INK.fighters.filter(function (f) {
+      return f.id !== playerDef.id;
+    });
+    var pool = others;
+    if (diffKey !== "easy") {
+      var fair = others.filter(function (f) {
+        return f.reach >= playerDef.reach - 0.04;
+      });
+      if (fair.length) pool = fair;
+    }
+    return pool[(Math.random() * pool.length) | 0].id;
   }
 
   // --------------------------------------------------------------- screens
@@ -272,7 +287,7 @@
     if (el.scoreLine) el.scoreLine.textContent = wins[0] + " — " + wins[1];
     var total = 0;
     try {
-      total = parseInt(localStorage.getItem("ink.wins") || "0", 10) || 0;
+      total = parseInt(localStorage.getItem("dragon.wins") || "0", 10) || 0;
     } catch (e) {}
     if (el.tally)
       el.tally.textContent =
@@ -432,6 +447,7 @@
     showPause: showPause,
     hidePause: hidePause,
     menuKey: menuKey,
+    pickCpu: pickCpu,
     pick: pick,
   };
 })();
